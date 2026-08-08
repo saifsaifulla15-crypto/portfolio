@@ -1,0 +1,1621 @@
+/* =====================================================
+   GLOBAL STYLES
+===================================================== */
+
+:root {
+    --bg-color: #0f172a;
+    --surface-color: #1e293b;
+    --surface-light: #334155;
+
+    --text-primary: #f8fafc;
+    --text-secondary: #94a3b8;
+
+    --accent-color: #38bdf8;
+    --accent-hover: #0ea5e9;
+
+    --border-color: rgba(148, 163, 184, 0.15);
+
+    --max-width: 1100px;
+
+    --transition: 0.3s ease;
+}
+
+
+/* ---------- Reset ---------- */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+
+html {
+    scroll-behavior: smooth;
+}
+
+
+body {
+    font-family: Arial, sans-serif;
+    background-color: var(--bg-color);
+    color: var(--text-primary);
+    line-height: 1.6;
+}
+
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+
+ul {
+    list-style: none;
+}
+
+
+img {
+    max-width: 100%;
+    display: block;
+}
+
+
+/* ---------- Common Elements ---------- */
+
+.container {
+    width: 90%;
+    max-width: var(--max-width);
+    margin: 0 auto;
+}
+
+
+.section {
+    padding: 100px 0;
+}
+
+
+.section-heading {
+    width: 100%;
+    display: block;
+
+    text-align: center;
+
+    margin: 0 auto 50px;
+}
+
+
+.section-label {
+    color: var(--accent-color);
+
+    font-size: 0.9rem;
+    font-weight: 600;
+
+    text-transform: uppercase;
+    letter-spacing: 2px;
+
+    margin-bottom: 10px;
+}
+
+
+.section-heading h2 {
+    font-size: 2.3rem;
+    font-weight: 700;
+}
+/* =====================================================
+   NAVBAR
+===================================================== */
+
+.header {
+    position: fixed;
+    top: 0;
+    left: 0;
+
+    width: 100%;
+
+    background: rgba(15, 23, 42, 0.85);
+    backdrop-filter: blur(10px);
+
+    border-bottom: 1px solid var(--border-color);
+
+    z-index: 1000;
+}
+
+
+.navbar {
+    width: 90%;
+    max-width: var(--max-width);
+
+    height: 70px;
+
+    margin: 0 auto;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: space-between;
+}
+
+
+/* ---------- Logo ---------- */
+
+.logo {
+    font-size: 1.4rem;
+
+    font-weight: 700;
+
+    color: var(--text-primary);
+
+    transition: var(--transition);
+}
+
+
+.logo:hover {
+    color: var(--accent-color);
+}
+
+
+/* ---------- Navigation Links ---------- */
+
+.nav-links {
+    display: flex;
+
+    align-items: center;
+
+    gap: 30px;
+}
+
+
+.nav-links a {
+    position: relative;
+
+    color: var(--text-secondary);
+
+    font-size: 0.95rem;
+
+    font-weight: 500;
+
+    transition: var(--transition);
+}
+
+
+.nav-links a:hover {
+    color: var(--text-primary);
+}
+
+
+/* ---------- Animated Underline ---------- */
+
+.nav-links a::after {
+    content: '';
+
+    position: absolute;
+
+    left: 0;
+    bottom: -6px;
+
+    width: 0;
+    height: 2px;
+
+    background: var(--accent-color);
+
+    transition: var(--transition);
+}
+
+
+.nav-links a:hover::after {
+    width: 100%;
+}
+
+
+/* ---------- Mobile Menu Button ---------- */
+
+.menu-toggle {
+    display: none;
+
+    background: none;
+
+    border: none;
+
+    color: var(--text-primary);
+
+    font-size: 1.7rem;
+
+    cursor: pointer;
+}
+
+/* =====================================================
+   HERO SECTION
+===================================================== */
+
+.hero {
+    min-height: 100vh;
+
+    display: flex;
+    align-items: center;
+
+    padding: 120px 20px 80px;
+
+    position: relative;
+}
+
+
+/* ---------- Hero Content ---------- */
+
+.hero-content {
+    width: 90%;
+    max-width: var(--max-width);
+
+    margin: 0 auto;
+}
+
+
+/* ---------- Greeting ---------- */
+
+.hero-greeting {
+    color: var(--accent-color);
+
+    font-size: 1.1rem;
+    font-weight: 600;
+
+    margin-bottom: 12px;
+
+    animation: fadeUp 0.8s ease forwards;
+}
+
+
+/* ---------- Main Heading ---------- */
+
+.hero h1 {
+    font-size: clamp(3rem, 8vw, 5.5rem);
+
+    line-height: 1.05;
+
+    font-weight: 700;
+
+    letter-spacing: -2px;
+
+    margin-bottom: 15px;
+
+    animation: fadeUp 0.8s ease 0.1s forwards;
+
+    opacity: 0;
+}
+
+
+/* ---------- Role ---------- */
+
+.hero h2 {
+    font-size: clamp(1.5rem, 4vw, 2.5rem);
+
+    font-weight: 600;
+
+    color: var(--text-secondary);
+
+    margin-bottom: 25px;
+
+    animation: fadeUp 0.8s ease 0.2s forwards;
+
+    opacity: 0;
+}
+
+
+/* ---------- Description ---------- */
+
+.hero-description {
+    max-width: 650px;
+
+    font-size: 1.05rem;
+
+    color: var(--text-secondary);
+
+    margin-bottom: 35px;
+
+    animation: fadeUp 0.8s ease 0.3s forwards;
+
+    opacity: 0;
+}
+
+
+/* ---------- Buttons ---------- */
+
+.hero-buttons {
+    display: flex;
+
+    gap: 15px;
+
+    flex-wrap: wrap;
+
+    animation: fadeUp 0.8s ease 0.4s forwards;
+
+    opacity: 0;
+}
+
+
+.btn {
+    display: inline-flex;
+
+    align-items: center;
+    justify-content: center;
+
+    padding: 12px 24px;
+
+    border-radius: 8px;
+
+    font-size: 0.95rem;
+
+    font-weight: 600;
+
+    transition: var(--transition);
+}
+
+
+/* ---------- Primary Button ---------- */
+
+.primary-btn {
+    background: var(--accent-color);
+
+    color: #0f172a;
+}
+
+
+.primary-btn:hover {
+    background: var(--accent-hover);
+
+    transform: translateY(-3px);
+
+    box-shadow: 0 10px 25px rgba(14, 165, 233, 0.25);
+}
+
+
+/* ---------- Secondary Button ---------- */
+
+.secondary-btn {
+    border: 1px solid var(--border-color);
+
+    color: var(--text-primary);
+
+    background: transparent;
+}
+
+
+.secondary-btn:hover {
+    border-color: var(--accent-color);
+
+    color: var(--accent-color);
+
+    transform: translateY(-3px);
+}
+
+
+/* =====================================================
+   HERO ANIMATION
+===================================================== */
+
+@keyframes fadeUp {
+
+    from {
+        opacity: 0;
+
+        transform: translateY(25px);
+    }
+
+    to {
+        opacity: 1;
+
+        transform: translateY(0);
+    }
+
+}
+
+/* =====================================================
+   ABOUT SECTION
+===================================================== */
+
+.about {
+    background: var(--surface-color);
+}
+
+
+/* ---------- About Layout ---------- */
+
+.about-content {
+    max-width: 800px;
+    margin: 0 auto;
+}
+
+
+/* ---------- About Text ---------- */
+
+.about-text {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+
+.about-text p {
+    color: var(--text-secondary);
+
+    font-size: 1.05rem;
+
+    line-height: 1.9;
+}
+
+
+/* ---------- Subtle Highlight ---------- */
+
+.about-text p:first-child::first-letter {
+    color: var(--accent-color);
+
+    font-size: 1.4rem;
+
+    font-weight: 600;
+}
+
+/* ---------- Fix About Section Heading ---------- */
+
+.about .section-heading {
+    width: 100%;
+    text-align: center;
+    display: block;
+}
+
+.about .section-heading .section-label,
+.about .section-heading h2 {
+    text-align: center;
+    width: 100%;
+}
+/* ---------- About Spacing ---------- */
+
+.about {
+    padding: 75px 0;
+}
+
+.about .section-heading {
+    margin-bottom: 35px;
+}
+
+.about-content {
+    max-width: 800px;
+}
+
+.about-text {
+    gap: 16px;
+}
+
+/* =====================================================
+   ABOUT SECTION - COMPACT SPACING
+===================================================== */
+
+.about {
+    padding: 50px 0;
+}
+
+.about .section-heading {
+    margin-bottom: 25px;
+}
+
+.about-content {
+    max-width: 800px;
+}
+
+.about-text {
+    gap: 12px;
+}
+
+.about-text p {
+    line-height: 1.7;
+}
+
+/* =====================================================
+   FULL-SCREEN ABOUT SECTION
+===================================================== */
+
+.about {
+    min-height: calc(100vh - 70px);
+
+    display: flex;
+    align-items: center;
+}
+
+
+.about .container {
+    width: 90%;
+}
+
+/* =====================================================
+   SKILLS SECTION
+===================================================== */
+
+.skills {
+    background: var(--bg-color);
+}
+
+
+/* ---------- Skills Grid ---------- */
+
+.skills-grid {
+    display: grid;
+
+    grid-template-columns: repeat(2, 1fr);
+
+    gap: 25px;
+
+    max-width: 900px;
+
+    margin: 0 auto;
+}
+
+
+/* ---------- Skill Card ---------- */
+
+.skill-category {
+    padding: 30px;
+
+    background: var(--surface-color);
+
+    border: 1px solid var(--border-color);
+
+    border-radius: 12px;
+
+    transition: var(--transition);
+}
+
+
+/* ---------- Card Hover ---------- */
+
+.skill-category:hover {
+    transform: translateY(-5px);
+
+    border-color: var(--accent-color);
+
+    box-shadow: 0 15px 30px rgba(0, 0, 0, 0.2);
+}
+
+
+/* ---------- Category Title ---------- */
+
+.skill-category h3 {
+    font-size: 1.2rem;
+
+    margin-bottom: 20px;
+
+    color: var(--text-primary);
+}
+
+
+/* ---------- Skills List ---------- */
+
+.skill-list {
+    display: flex;
+
+    flex-wrap: wrap;
+
+    gap: 10px;
+}
+
+
+/* ---------- Individual Skill ---------- */
+
+.skill-list span {
+    padding: 8px 14px;
+
+    background: var(--bg-color);
+
+    border: 1px solid var(--border-color);
+
+    border-radius: 6px;
+
+    color: var(--text-secondary);
+
+    font-size: 0.9rem;
+
+    transition: var(--transition);
+}
+
+
+/* ---------- Skill Hover ---------- */
+
+.skill-list span:hover {
+    color: var(--accent-color);
+
+    border-color: var(--accent-color);
+
+    transform: translateY(-2px);
+}
+
+/* ---------- Skills Heading ---------- */
+
+.skills .section-heading {
+    width: 100%;
+    text-align: center;
+    display: block;
+    margin-bottom: 50px;
+}
+
+.skills .section-heading .section-label,
+.skills .section-heading h2 {
+    width: 100%;
+    text-align: center;
+}
+
+/* =====================================================
+   SKILLS CARDS
+===================================================== */
+
+.skills-grid {
+    width: 100%;
+    max-width: 900px;
+
+    margin: 0 auto;
+
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+
+    gap: 25px;
+}
+
+
+/* ---------- Skill Card ---------- */
+
+.skill-category {
+    padding: 30px;
+
+    background: var(--surface-color);
+
+    border: 1px solid var(--border-color);
+
+    border-radius: 12px;
+
+    transition: var(--transition);
+}
+
+
+/* ---------- Card Hover ---------- */
+
+.skill-category:hover {
+    transform: translateY(-5px);
+
+    border-color: var(--accent-color);
+
+    box-shadow: 0 15px 30px rgba(0, 0, 0, 0.2);
+}
+
+
+/* ---------- Skill Category Title ---------- */
+
+.skill-category h3 {
+    margin-bottom: 20px;
+
+    font-size: 1.2rem;
+
+    color: var(--text-primary);
+}
+
+
+/* ---------- Skill List ---------- */
+
+.skill-list {
+    display: flex;
+    flex-wrap: wrap;
+
+    gap: 10px;
+}
+
+
+/* ---------- Individual Skill ---------- */
+
+.skill-list span {
+    padding: 8px 14px;
+
+    background: var(--bg-color);
+
+    border: 1px solid var(--border-color);
+
+    border-radius: 6px;
+
+    color: var(--text-secondary);
+
+    font-size: 0.9rem;
+
+    transition: var(--transition);
+}
+
+
+/* ---------- Skill Hover ---------- */
+
+.skill-list span:hover {
+    color: var(--accent-color);
+
+    border-color: var(--accent-color);
+
+    transform: translateY(-2px);
+}
+/* =====================================================
+   FULL-SCREEN SKILLS SECTION
+===================================================== */
+
+.skills {
+    min-height: calc(100vh - 70px);
+
+    display: flex;
+    align-items: center;
+}
+
+/* =====================================================
+   PROJECTS SECTION
+===================================================== */
+
+.projects {
+    background: var(--surface-color);
+}
+
+
+/* ---------- Projects Heading ---------- */
+
+.projects .section-heading {
+    width: 100%;
+    text-align: center;
+    display: block;
+    margin-bottom: 50px;
+}
+
+.projects .section-heading .section-label,
+.projects .section-heading h2 {
+    width: 100%;
+    text-align: center;
+}
+
+
+/* ---------- Projects Grid ---------- */
+
+.projects-grid {
+    width: 100%;
+    max-width: 1000px;
+
+    margin: 0 auto;
+
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+
+    gap: 30px;
+}
+
+
+/* ---------- Project Card ---------- */
+
+.project-card {
+    overflow: hidden;
+
+    background: var(--bg-color);
+
+    border: 1px solid var(--border-color);
+
+    border-radius: 14px;
+
+    transition: var(--transition);
+}
+
+
+.project-card:hover {
+    transform: translateY(-7px);
+
+    border-color: var(--accent-color);
+
+    box-shadow: 0 20px 35px rgba(0, 0, 0, 0.25);
+}
+
+
+/* ---------- Project Image ---------- */
+
+.project-image {
+    width: 100%;
+    height: 220px;
+
+    overflow: hidden;
+
+    background: var(--surface-light);
+}
+
+
+.project-image img {
+    width: 100%;
+    height: 100%;
+
+    object-fit: cover;
+
+    transition: transform 0.5s ease;
+}
+
+
+.project-card:hover .project-image img {
+    transform: scale(1.05);
+}
+
+
+/* ---------- Project Content ---------- */
+
+.project-content {
+    padding: 25px;
+}
+
+
+.project-content h3 {
+    font-size: 1.3rem;
+
+    margin-bottom: 12px;
+}
+
+
+.project-content p {
+    color: var(--text-secondary);
+
+    font-size: 0.95rem;
+
+    line-height: 1.7;
+
+    margin-bottom: 20px;
+}
+
+
+/* ---------- Technology Tags ---------- */
+
+.project-tech {
+    display: flex;
+    flex-wrap: wrap;
+
+    gap: 8px;
+
+    margin-bottom: 25px;
+}
+
+
+.project-tech span {
+    padding: 6px 10px;
+
+    background: var(--surface-color);
+
+    border: 1px solid var(--border-color);
+
+    border-radius: 5px;
+
+    color: var(--text-secondary);
+
+    font-size: 0.8rem;
+}
+
+
+/* ---------- Project Links ---------- */
+
+.project-links {
+    display: flex;
+
+    gap: 20px;
+}
+
+
+.project-links a {
+    color: var(--accent-color);
+
+    font-size: 0.9rem;
+
+    font-weight: 600;
+
+    transition: var(--transition);
+}
+
+
+.project-links a:hover {
+    color: var(--text-primary);
+}
+
+/* =====================================================
+   PROJECT CARD HOVER
+===================================================== */
+
+.project-card {
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.project-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 15px 30px rgba(0, 0, 0, 0.25);
+}
+
+/* =====================================================
+   EDUCATION SECTION
+===================================================== */
+
+.education {
+    background: var(--bg-color);
+}
+
+
+/* ---------- Education Heading ---------- */
+
+.education .section-heading {
+    width: 100%;
+    text-align: center;
+    display: block;
+    margin-bottom: 50px;
+}
+
+.education .section-heading .section-label,
+.education .section-heading h2 {
+    width: 100%;
+    text-align: center;
+}
+
+
+/* ---------- Education Card ---------- */
+
+.education-card {
+    width: 100%;
+    max-width: 800px;
+
+    margin: 0 auto;
+
+    padding: 35px;
+
+    background: var(--surface-color);
+
+    border: 1px solid var(--border-color);
+
+    border-radius: 12px;
+
+    transition: var(--transition);
+}
+
+
+.education-card:hover {
+    transform: translateY(-5px);
+
+    border-color: var(--accent-color);
+
+    box-shadow: 0 15px 30px rgba(0, 0, 0, 0.2);
+}
+
+
+/* ---------- Education Content ---------- */
+
+.education-content h3 {
+    font-size: 1.4rem;
+
+    margin-bottom: 8px;
+}
+
+
+.institution {
+    color: var(--accent-color);
+
+    font-weight: 600;
+
+    margin-bottom: 5px;
+}
+
+
+.education-duration {
+    color: var(--text-secondary);
+
+    font-size: 0.9rem;
+
+    margin-bottom: 20px;
+}
+
+
+.education-content > p:last-child {
+    color: var(--text-secondary);
+
+    line-height: 1.7;
+}
+
+/* =====================================================
+   FULL-SCREEN EDUCATION SECTION
+===================================================== */
+
+.education {
+    min-height: calc(100vh - 70px);
+
+    display: flex;
+    align-items: center;
+}
+/* =====================================================
+   CONTACT SECTION
+===================================================== */
+
+.contact {
+    background: var(--surface-color);
+}
+
+
+/* ---------- Contact Heading ---------- */
+
+.contact .section-heading {
+    width: 100%;
+    text-align: center;
+    display: block;
+    margin-bottom: 30px;
+}
+
+.contact .section-heading .section-label,
+.contact .section-heading h2 {
+    width: 100%;
+    text-align: center;
+}
+
+
+/* ---------- Contact Content ---------- */
+
+.contact-content {
+    width: 100%;
+    max-width: 700px;
+
+    margin: 0 auto;
+
+    text-align: center;
+}
+
+
+.contact-content > p {
+    color: var(--text-secondary);
+
+    font-size: 1.05rem;
+
+    line-height: 1.8;
+
+    margin-bottom: 30px;
+}
+
+
+/* ---------- Contact Links ---------- */
+
+.contact-links {
+    display: flex;
+
+    justify-content: center;
+
+    align-items: center;
+
+    flex-wrap: wrap;
+
+    gap: 15px;
+}
+
+
+.contact-links a {
+    display: inline-flex;
+
+    align-items: center;
+    justify-content: center;
+
+    min-width: 100px;
+
+    padding: 11px 20px;
+
+    border: 1px solid var(--border-color);
+
+    border-radius: 8px;
+
+    color: var(--text-secondary);
+
+    font-size: 0.9rem;
+
+    font-weight: 600;
+
+    transition: var(--transition);
+}
+
+
+.contact-links a:hover {
+    color: var(--accent-color);
+
+    border-color: var(--accent-color);
+
+    transform: translateY(-3px);
+}
+
+
+
+/* =====================================================
+   FOOTER
+===================================================== */
+
+.footer {
+    padding: 25px 20px;
+
+    background: var(--bg-color);
+
+    border-top: 1px solid var(--border-color);
+
+    text-align: center;
+}
+
+
+.footer p {
+    color: var(--text-secondary);
+
+    font-size: 0.85rem;
+}
+
+/* =====================================================
+   RESPONSIVE DESIGN — TABLET
+===================================================== */
+
+@media (max-width: 900px) {
+
+    /* ---------- Navigation ---------- */
+
+    .nav-links {
+        gap: 20px;
+    }
+
+
+    /* ---------- Hero ---------- */
+
+    .hero h1 {
+        font-size: 4rem;
+    }
+
+
+    /* ---------- Skills ---------- */
+
+    .skills-grid {
+        gap: 20px;
+    }
+
+
+    /* ---------- Projects ---------- */
+
+    .projects-grid {
+        gap: 20px;
+    }
+
+}
+
+/* =====================================================
+   RESPONSIVE DESIGN — MOBILE
+===================================================== */
+
+@media (max-width: 768px) {
+
+    /* ---------- Navbar ---------- */
+
+    .navbar {
+        height: 65px;
+    }
+
+
+    .menu-toggle {
+        display: block;
+    }
+
+
+    .nav-links {
+        position: absolute;
+
+        top: 65px;
+        left: 0;
+
+        width: 100%;
+
+        padding: 20px;
+
+        background: var(--surface-color);
+
+        border-bottom: 1px solid var(--border-color);
+
+        display: none;
+
+        flex-direction: column;
+
+        align-items: center;
+
+        gap: 20px;
+    }
+
+
+    .nav-links.active {
+        display: flex;
+    }
+
+
+    /* ---------- Hero ---------- */
+
+    .hero {
+        min-height: 90vh;
+
+        padding-top: 100px;
+    }
+
+
+    .hero h1 {
+        font-size: clamp(2.8rem, 12vw, 4rem);
+
+        letter-spacing: -1px;
+    }
+
+
+    .hero h2 {
+        font-size: 1.5rem;
+    }
+
+
+    .hero-description {
+        font-size: 1rem;
+    }
+
+
+    .hero-buttons {
+        flex-direction: column;
+
+        align-items: flex-start;
+    }
+
+
+    .btn {
+        width: 100%;
+        max-width: 220px;
+    }
+
+
+    /* ---------- Sections ---------- */
+
+    .section {
+        padding: 80px 0;
+    }
+
+
+    .section-heading {
+        margin-bottom: 35px;
+    }
+
+
+    .section-heading h2 {
+        font-size: 2rem;
+    }
+
+
+    /* ---------- Skills ---------- */
+
+    .skills-grid {
+        grid-template-columns: 1fr;
+
+        gap: 20px;
+    }
+
+
+    /* ---------- Projects ---------- */
+
+    .projects-grid {
+        grid-template-columns: 1fr;
+
+        gap: 25px;
+    }
+
+
+    .project-image {
+        height: 200px;
+    }
+
+
+    /* ---------- Education ---------- */
+
+    .education-card {
+        padding: 25px;
+    }
+
+
+    /* ---------- Contact ---------- */
+
+    .contact-links {
+        flex-direction: column;
+    }
+
+
+    .contact-links a {
+        width: 100%;
+        max-width: 220px;
+    }
+    /* Mobile Hero */
+.hero {
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+    align-items: center;
+
+    min-height: auto !important;
+    height: auto !important;
+    overflow: visible !important;
+
+    padding: 60px 20px 60px;
+    gap: 35px;
+}
+
+.hero-content {
+    order: 1 !important;
+
+    width: 100% !important;
+    max-width: 100% !important;
+
+    position: relative !important;
+    top: auto !important;
+    right: auto !important;
+    bottom: auto !important;
+    left: auto !important;
+
+    transform: none !important;
+    margin: 0 !important;
+
+    visibility: visible !important;
+    opacity: 1 !important;
+}
+
+.hero-image {
+    order: 2 !important;
+    position: relative !important;
+    top: auto !important;
+    right: auto !important;
+    bottom: auto !important;
+    left: auto !important;
+
+    transform: none !important;
+
+    width: 220px !important;
+    height: auto !important;
+
+    margin: 0 auto !important;
+}
+
+.hero-image img {
+    width: 100%;
+    height: auto;
+    display: block;
+}
+
+}
+
+/* =====================================================
+   ACTIVE NAVIGATION LINK
+===================================================== */
+
+.nav-links a.active {
+    color: var(--accent-color);
+}
+
+
+.nav-links a.active::after {
+    width: 100%;
+}
+
+/* =====================================================
+   EXPERIENCE & ACHIEVEMENTS
+===================================================== */
+
+.experience {
+    background: var(--bg-color);
+}
+
+
+.experience .section-heading {
+    width: 100%;
+    text-align: center;
+    margin-bottom: 50px;
+}
+
+
+/* ---------- Experience Card ---------- */
+
+.experience-card {
+    width: 100%;
+    max-width: 800px;
+
+    margin: 0 auto 30px;
+
+    padding: 35px;
+
+    background: var(--surface-color);
+
+    border: 1px solid var(--border-color);
+
+    border-radius: 12px;
+
+    transition: var(--transition);
+}
+
+
+.experience-card:hover {
+    transform: translateY(-5px);
+
+    border-color: var(--accent-color);
+
+    box-shadow: 0 15px 30px rgba(0, 0, 0, 0.2);
+}
+
+
+.experience-type {
+    color: var(--accent-color);
+
+    font-size: 0.85rem;
+    font-weight: 600;
+
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+
+.experience-content h3 {
+    margin: 10px 0 5px;
+
+    font-size: 1.4rem;
+}
+
+
+.experience-company {
+    color: var(--accent-color);
+
+    font-weight: 600;
+
+    margin-bottom: 5px;
+}
+
+
+.experience-duration {
+    color: var(--text-secondary);
+
+    font-size: 0.9rem;
+
+    margin-bottom: 20px;
+}
+
+
+.experience-content > p:last-child {
+    color: var(--text-secondary);
+
+    line-height: 1.8;
+}
+
+
+/* ---------- Achievements ---------- */
+
+.achievement-card {
+    width: 100%;
+    max-width: 800px;
+
+    margin: 0 auto;
+
+    padding: 30px;
+
+    background: var(--surface-color);
+
+    border: 1px solid var(--border-color);
+
+    border-radius: 12px;
+}
+
+
+.achievement-card h3 {
+    margin-bottom: 20px;
+
+    font-size: 1.3rem;
+}
+
+
+.achievement-card ul {
+    display: flex;
+    flex-direction: column;
+
+    gap: 12px;
+}
+
+
+.achievement-card li {
+    position: relative;
+
+    padding-left: 20px;
+
+    color: var(--text-secondary);
+
+    line-height: 1.6;
+}
+
+
+.achievement-card li::before {
+    content: "•";
+
+    position: absolute;
+
+    left: 0;
+
+    color: var(--accent-color);
+
+    font-weight: bold;
+}
+/* =====================================================
+   FULL-SCREEN CONTACT SECTION
+===================================================== */
+
+.contact {
+    min-height: calc(100vh - 70px);
+
+    display: flex;
+    align-items: center;
+}
+/* =====================================================
+   BUTTON HOVER EFFECT
+===================================================== */
+
+.hero-buttons a {
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.hero-buttons a:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+}
+/* =====================================================
+   NAVIGATION HOVER EFFECT
+===================================================== */
+
+.nav-links a {
+    transition: color 0.25s ease;
+}
+
+.nav-links a:hover {
+    color: var(--accent-color);
+}
+
+/* =====================================================
+   ACTIVE NAVIGATION POLISH
+===================================================== */
+
+.nav-links a.active {
+    font-weight: 600;
+}
+
+/* =====================================================
+   SECTION HEADING POLISH
+===================================================== */
+
+.section-heading .section-label {
+    display: block;
+    margin-bottom: 8px;
+}
+
+.section-heading h2 {
+    line-height: 1.2;
+}
+
+/* =====================================================
+   HERO PROFILE PHOTO
+===================================================== */
+
+.hero {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 30px;
+}
+
+.hero-content {
+    flex: 0 1 720px;
+}
+
+.hero-image {
+    flex: 0 0 320px;
+    width: 320px;
+    transform: translateX(-120px);
+}
+
+.hero-image img {
+    width: 100%;
+    aspect-ratio: 4 / 5;
+    object-fit: cover;
+
+    border-radius: 24px;
+
+    border: 2px solid var(--accent-color);
+
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.35);
+}
+
